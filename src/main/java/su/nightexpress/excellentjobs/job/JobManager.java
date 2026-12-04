@@ -550,6 +550,9 @@ public class JobManager extends AbstractManager<JobsPlugin> {
             long cooldown = this.settings.getLeaveCooldownValue();
             data.setLeaveCooldown(TimeUtil.createFutureTimestamp(cooldown));
         }
+        else {
+            data.setLeaveCooldown(0L);
+        }
 
         data.setActive(true);
         data.markDirty();
