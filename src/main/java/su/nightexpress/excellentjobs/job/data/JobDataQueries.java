@@ -14,10 +14,7 @@ import su.nightexpress.nightcore.db.statement.RowMapper;
 import su.nightexpress.nightcore.db.statement.template.InsertStatement;
 import su.nightexpress.nightcore.db.statement.template.SelectStatement;
 
-public class JobDataQueries {
-
-    private JobDataQueries() {
-    }
+public final class JobDataQueries {
 
     private static final Gson GSON = new GsonBuilder()
         .setPrettyPrinting()
@@ -40,7 +37,7 @@ public class JobDataQueries {
         .build();
 
     public static final Column<Timestamp> GRIND_LIMIT_TIMESTAMP_COLUMN = Column.timestamp("grind_limit_timestamp")
-        .defaultValue(new Timestamp(0L).toString())
+        .defaultValue("1970-01-02 00:00:00")
         .build();
 
     public static final Column<Set<Integer>> CLAIMED_REWARDS_COLUMN = Column
@@ -101,4 +98,7 @@ public class JobDataQueries {
         .setString(GRIND_LIMIT_PROGRESS_COLUMN, data -> GSON.toJson(data.getLimitProgress()))
         .setTimestamp(GRIND_LIMIT_TIMESTAMP_COLUMN, data -> new Timestamp(data.getLimitTimestamp()))
         .build();
+
+    private JobDataQueries() {
+    }
 }
