@@ -1,24 +1,26 @@
 package su.nightexpress.excellentjobs.grind;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.excellentjobs.api.grind.GrindAdapter;
 import su.nightexpress.excellentjobs.api.grind.GrindType;
 import su.nightexpress.excellentjobs.grind.objective.GrindObjective;
-import su.nightexpress.nightcore.util.registry.StringRegistry;
 
 @NullMarked
 public class GrindRegistry {
 
-    private final StringRegistry<GrindAdapter<?>> adapterRegistry;
-    private final StringRegistry<GrindType<?>>    typeRegistry;
-    private final StringRegistry<GrindObjective>  objectiveRegistry;
+    private final Map<String, GrindAdapter<?>> adapterRegistry;
+    private final Map<String, GrindType<?>>    typeRegistry;
+    private final Map<String, GrindObjective>  objectiveRegistry;
 
     public GrindRegistry() {
-        this.adapterRegistry = new StringRegistry<>();
-        this.typeRegistry = new StringRegistry<>();
-        this.objectiveRegistry = new StringRegistry<>();
+        this.adapterRegistry = new ConcurrentHashMap<>();
+        this.typeRegistry = new ConcurrentHashMap<>();
+        this.objectiveRegistry = new ConcurrentHashMap<>();
     }
 
     public void clear() {
@@ -32,22 +34,22 @@ public class GrindRegistry {
     }
 
     public <A extends GrindAdapter<?>> void registerAdapter(A adapter) {
-        this.adapterRegistry.add(adapter.getId(), adapter);
+        this.adapterRegistry.put(adapter.getId(), adapter);
     }
 
     public <T> void registerType(GrindType<T> grindType) {
-        this.typeRegistry.add(grindType.getId(), grindType);
+        this.typeRegistry.put(grindType.getId(), grindType);
     }
 
     public void registerObjective(String id, GrindObjective objective) {
-        this.objectiveRegistry.add(id, objective);
+        this.objectiveRegistry.put(id, objective);
     }
 
     public @Nullable GrindType<?> getType(String id) {
-        return this.typeRegistry.getByKey(id);
+        return this.typeRegistry.get(id);
     }
 
     public @Nullable GrindObjective getObjective(String id) {
-        return this.objectiveRegistry.getByKey(id);
+        return this.objectiveRegistry.get(id);
     }
 }
